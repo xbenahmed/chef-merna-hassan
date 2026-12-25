@@ -9,6 +9,7 @@ const byId = Object.fromEntries(D.items.map(i => [i.id, i]));
 const catOf = Object.fromEntries(D.cats.map(c => [c.k, c]));
 const LOGO = 'logo/logo-256.png';
 const WA = 'https://wa.me/' + S.wa;
+const IC = window.ICONS;
 
 // ---------- state ----------
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -39,7 +40,7 @@ const toast = msg => { const t = $('#toast'); t.textContent = msg; t.hidden = fa
 
 // ---------- cards ----------
 function bottomHTML(it) {
-  if (minPrice(it) == null) return `<span class="ask">اسأل عن السعر</span><button class="add ph-ic" data-call aria-label="اتصل واسأل">☎</button>`;
+  if (minPrice(it) == null) return `<span class="ask">اسأل عن السعر</span><button class="add ph-ic" data-call aria-label="اتصل واسأل">${IC.phone}</button>`;
   const price = `<span class="price">${it.opts ? '<em>من </em>' : ''}${fmt(minPrice(it))} <em>ج</em></span>`;
   const q = cartQty(it.id);
   if (q && !it.opts) return price + `<div class="qmini" data-stop><button data-dec aria-label="أقل">−</button><span>${fmt(q)}</span><button data-inc aria-label="أكتر">+</button></div>`;
@@ -61,7 +62,7 @@ $('#catTiles').innerHTML = D.cats.map(c => {
   const im = catImage(c.k);
   return `<a href="#cat-${c.k}"><div class="ci">${im ? `<img src="img/${im}.webp" alt="" loading="lazy">` : `<img class="lg" src="${LOGO}" alt="">`}</div>${esc(shortCat(c.ar))}</a>`;
 }).join('');
-function shortCat(n) { return n.replace('قسم ', '').replace(' (بلدي)', '').replace('منتجات أخرى: ', '').replace(' (جديد)', '').replace(' بريميم', ''); }
+function shortCat(n) { if (n.startsWith('منتجات أخرى')) return 'سمبوسة وبشاميل'; return n.replace('قسم ', '').replace(' (بلدي)', '').replace(' (جديد)', '').replace(' بريميم', ''); }
 
 const handIds = ['pigeon', ...D.items.filter(i => ['stuffed', 'other', 'croquettes'].includes(i.c) && i.img && i.id !== 'pigeon').map(i => i.id)];
 const seenImg = new Set();
@@ -113,7 +114,7 @@ $('#side').addEventListener('click', e => { const b = e.target.closest('button')
 // ---------- search / theme ----------
 $('#searchBtn').onclick = () => { const s = $('#searchBar'); s.hidden = !s.hidden; if (!s.hidden) $('#q').focus(); else { $('#q').value = ''; renderMenu(); } };
 let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { renderMenu(e.target.value); if (e.target.value) $('#menu').scrollIntoView({behavior: 'smooth'}); }, 180); });
-function themeIcon() { const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); $('#themeBtn').textContent = dark ? '☀' : '☾'; return dark; }
+function themeIcon() { const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); $('#themeBtn').innerHTML = dark ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : IC.moon; return dark; }
 $('#themeBtn').onclick = () => { const dark = themeIcon(); const t = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('mt', t); } catch {} themeIcon(); };
 themeIcon();
 
@@ -130,7 +131,7 @@ $('#branchPick').addEventListener('click', e => { const b = e.target.closest('bu
 
 // ---------- branches + socials ----------
 $('#branchCards').innerHTML = S.branches.map(b => `<div class="bcard"><h3>${esc(b.ar)}</h3>${b.delivery ? '' : '<span class="chip">التوصيل من الفرع ده قريبًا، والاستلام متاح</span>'}<p>${esc(b.addr)}</p>
-  <div class="acts"><a href="tel:${b.phone}">☎ اتصل بالفرع <span style="direction:ltr;margin-inline-start:6px">${b.phoneShow}</span></a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.maps)}" target="_blank" rel="noopener">افتح الخريطة</a></div></div>`).join('');
+  <div class="acts"><a href="tel:${b.phone}">${IC.phone} اتصل بالفرع <span style="direction:ltr;margin-inline-start:6px">${b.phoneShow}</span></a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.maps)}" target="_blank" rel="noopener">افتح الخريطة</a></div></div>`).join('');
 $('#soc').innerHTML = [['فيسبوك', S.fb], ['إنستجرام', S.ig], ['تيك توك', S.tt]].map(s => `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('');
 
 // ---------- modal plumbing ----------
@@ -157,7 +158,7 @@ function openProduct(id) {
       ${it.pre ? `<div class="pre">${isPigeon(it) ? 'بيتعمل بالحجز ويتسلم يوم الاتنين أو الخميس، هتختاري اليوم وإنتي بتكمّلي الطلب.' : 'بيتعمل بالحجز، احجزي النهارده واستلمي من بكرة. هتختاري اليوم وإنتي بتكمّلي الطلب.'}</div>` : ''}
       ${it.c === 'chicken' ? '<div class="pre" style="background:var(--soft)">السعر لوزن كيلو وبيتغير حسب بورصة الفراخ.</div>' : ''}
       ${p != null ? `<button class="cta" data-addsheet>أضف للسلة • ${fmt(p * q)} ج</button>` : ''}
-      <div class="sb-acts"><a class="wa" href="${WA}?text=${encodeURIComponent('السلام عليكم، عاوزة أسأل عن: ' + it.ar)}">✆ اطلب على واتساب</a><a class="call" href="tel:${S.call}">☎ اتصل الآن</a></div></div>`;
+      <div class="sb-acts"><a class="wa" href="${WA}?text=${encodeURIComponent('السلام عليكم، عاوزة أسأل عن: ' + it.ar)}">${IC.wa} اطلب على واتساب</a><a class="call" href="tel:${S.call}">${IC.phone} اتصل الآن</a></div></div>`;
   };
   draw();
   sh.onclick = e => {
@@ -172,8 +173,8 @@ function openProduct(id) {
 function openCalls() {
   const sh = $('#sheet'); sh.className = 'sheet calls';
   sh.innerHTML = `<button class="x" data-close aria-label="قفل">✕</button><div class="grab"></div><div class="sb"><h3>كلّمينا</h3>
-    <div class="callrow"><span>طلبات وواتساب<b>${S.callShow}</b></span><div><a class="c" href="tel:${S.call}">☎ اتصل</a><a class="w" href="${WA}">واتساب</a></div></div>
-    <div class="callrow" style="border:0"><span>خط تاني<b>${S.call2Show}</b></span><div><a class="c" href="tel:${S.call2}">☎ اتصل</a></div></div></div>`;
+    <div class="callrow"><span>طلبات وواتساب<b>${S.callShow}</b></span><div><a class="c" href="tel:${S.call}">${IC.phone} اتصل</a><a class="w" href="${WA}">واتساب</a></div></div>
+    <div class="callrow" style="border:0"><span>خط تاني<b>${S.call2Show}</b></span><div><a class="c" href="tel:${S.call2}">${IC.phone} اتصل</a></div></div></div>`;
   sh.onclick = e => { if (e.target.closest('[data-close]')) closeAll(); };
   openLayer(sh);
 }
@@ -332,7 +333,7 @@ function drawDone(no, msg, link) {
   dr.innerHTML = `<div class="dh"><button class="ic" data-close aria-label="قفل">✕</button><b>تم</b></div><div class="db"><div class="done">
     <img src="${LOGO}" alt=""><h3>طلبك جاهز يا ${esc(form.name.split(' ')[0])}!</h3><div class="no">${no}</div>
     <p>فتحنالك واتساب بالطلب، دوسي إرسال هناك عشان يوصلنا.</p>
-    <div class="acts"><a class="b-wa" href="${link}" target="_blank" rel="noopener">✆ اطلب على واتساب</a><a class="b-call" href="tel:${S.call}">☎ اتصل الآن</a><button class="b-call" data-copy>انسخ الطلب</button></div>
+    <div class="acts"><a class="b-wa" href="${link}" target="_blank" rel="noopener">${IC.wa} اطلب على واتساب</a><a class="b-call" href="tel:${S.call}">${IC.phone} اتصل الآن</a><button class="b-call" data-copy>انسخ الطلب</button></div>
     <p style="color:var(--mute);font-size:13px;margin-top:14px">لو الواتساب مافتحش، دوسي على الزرار تاني أو اتصلي بينا.</p>
     <pre>${esc(msg)}</pre></div></div>`;
   dr.onclick = e => {

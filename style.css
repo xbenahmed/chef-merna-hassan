@@ -283,3 +283,11 @@ footer{margin-top:34px;background:var(--card);border-top:1px solid var(--line);p
 }
 @media(min-width:1280px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+svg.i{flex:none;vertical-align:-3px}
+.ic svg{display:block}
+.foot-btns a,.bar a,.sb-acts a{white-space:nowrap;font-size:15px}
+.sb-acts a{padding:0 10px;font-size:14px}
+.ph.fb img{width:38%;opacity:.9}
+.ph.fb{background:linear-gradient(160deg,var(--hero2),var(--hero1))}
+@media(min-width:1024px){.cats{flex-wrap:wrap;justify-content:center;overflow:visible}}
