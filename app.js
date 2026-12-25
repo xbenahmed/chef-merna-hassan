@@ -85,7 +85,7 @@ function renderMenu(q = '') {
   }).join('');
   const nr = $('#noRes');
   nr.hidden = total > 0;
-  if (!total) nr.innerHTML = `<img src="${LOGO}" alt=""><p>مالقيناش «${esc(q)}». جرّبي كلمة تانية أو <a href="tel:${S.call}" style="color:var(--acc);font-weight:800">اتصلي واسألي</a>.</p>`;
+  if (!total) nr.innerHTML = `<img src="${LOGO}" alt=""><p>مالقيناش «${esc(q)}». جرّب كلمة تانية أو <a href="tel:${S.call}" style="color:var(--acc);font-weight:800">اتصل واسأل</a>.</p>`;
   spy();
 }
 
@@ -155,10 +155,10 @@ function openProduct(id) {
       ${p != null ? `<div class="p">${fmt(p)} ج${it.u ? ` <span style="font-size:14px;color:var(--mute)">/ ${esc(it.u)}</span>` : ''}</div>` : `<div class="p" style="color:var(--mute);font-size:18px">اسأل عن السعر</div>`}
       ${it.opts ? `<div class="opts">${it.opts.map(o => `<button data-opt="${esc(o[0])}" class="${o[0] === opt ? 'on' : ''}">${esc(o[0])} • ${fmt(o[1])} ج</button>`).join('')}</div>` : ''}
       ${p != null ? `<div class="qty"><button data-q="-1" aria-label="أقل">−</button><b>${qtyText(q, it.u)}</b><button data-q="1" aria-label="أكتر">+</button></div>` : ''}
-      ${it.pre ? `<div class="pre">${isPigeon(it) ? 'بيتعمل بالحجز ويتسلم يوم الاتنين أو الخميس، هتختاري اليوم وإنتي بتكمّلي الطلب.' : 'بيتعمل بالحجز، احجزي النهارده واستلمي من بكرة. هتختاري اليوم وإنتي بتكمّلي الطلب.'}</div>` : ''}
+      ${it.pre ? `<div class="pre">${isPigeon(it) ? 'بيتعمل بالحجز ويتسلم يوم الاتنين أو الخميس، هتختار اليوم وإنت بتكمّل الطلب.' : 'بيتعمل بالحجز، احجز النهارده واستلم من بكرة. هتختار اليوم وإنت بتكمّل الطلب.'}</div>` : ''}
       ${it.c === 'chicken' ? '<div class="pre" style="background:var(--soft)">السعر لوزن كيلو وبيتغير حسب بورصة الفراخ.</div>' : ''}
       ${p != null ? `<button class="cta" data-addsheet>أضف للسلة • ${fmt(p * q)} ج</button>` : ''}
-      <div class="sb-acts"><a class="wa" href="${WA}?text=${encodeURIComponent('السلام عليكم، عاوزة أسأل عن: ' + it.ar)}">${IC.wa} اطلب على واتساب</a><a class="call" href="tel:${S.call}">${IC.phone} اتصل الآن</a></div></div>`;
+      <div class="sb-acts"><a class="wa" href="${WA}?text=${encodeURIComponent('السلام عليكم، ممكن أسأل عن: ' + it.ar)}">${IC.wa} اطلب على واتساب</a><a class="call" href="tel:${S.call}">${IC.phone} اتصل الآن</a></div></div>`;
   };
   draw();
   sh.onclick = e => {
@@ -249,13 +249,13 @@ function lineHTML(l) {
 function drawCart() {
   const dr = $('#drawer');
   if (!cart.length) {
-    dr.innerHTML = `<div class="dh"><button class="ic" data-close aria-label="رجوع">→</button><b>السلة</b></div><div class="db"><div class="empty"><img src="${LOGO}" alt=""><h3>السلة فاضية</h3><p>اختاري من المنيو وهتلاقي طلبك هنا.</p><button class="cta" data-close style="max-width:260px;margin:0 auto">شوف المنيو</button></div></div>`;
+    dr.innerHTML = `<div class="dh"><button class="ic" data-close aria-label="رجوع">→</button><b>السلة</b></div><div class="db"><div class="empty"><img src="${LOGO}" alt=""><h3>السلة فاضية</h3><p>اختار من المنيو وهتلاقي طلبك هنا.</p><button class="cta" data-close style="max-width:260px;margin:0 auto">شوف المنيو</button></div></div>`;
   } else {
     const now = cart.filter(l => !byId[l.id].pre), pre = cart.filter(l => byId[l.id].pre);
     dr.innerHTML = `<div class="dh"><button class="ic" data-close aria-label="رجوع">→</button><b>السلة</b></div><div class="db">
       ${now.map(lineHTML).join('')}${pre.length ? `<div class="group">بالحجز</div>${pre.map(lineHTML).join('')}` : ''}
       <div class="sum"><div><span>الأصناف</span><span>${fmt(cartTotal())} ج</span></div><div><span>${ful.mode === 'pickup' ? 'استلام من الفرع' : 'التوصيل'}</span><span>${ful.mode === 'pickup' ? 'مجاني' : 'بيتحدد حسب المنطقة'}</span></div><div class="tot"><span>الإجمالي</span><span>${fmt(cartTotal())} ج</span></div></div>
-      </div><div class="df"><button class="cta" data-go>كمّلي الطلب</button><p class="alt">أو <a href="${WA}?text=${encodeURIComponent(cartText())}">اطلبي على واتساب على طول</a></p></div>`;
+      </div><div class="df"><button class="cta" data-go>كمّل الطلب</button><p class="alt">أو <a href="${WA}?text=${encodeURIComponent(cartText())}">اطلب على واتساب على طول</a></p></div>`;
   }
   dr.onclick = e => {
     const t = e.target.closest('button'); if (!t) return;
@@ -266,13 +266,13 @@ function drawCart() {
   };
 }
 function cartLines() { return cart.map(l => { const it = byId[l.id]; return `- ${qtyText(l.qty, it.u)} ${it.ar}${l.opt ? ' ' + l.opt : ''} = ${fmt(lineTotal(l))} ج`; }).join('\n'); }
-function cartText() { return `السلام عليكم، عاوزة أطلب:\n${cartLines()}\nالإجمالي: ${fmt(cartTotal())} ج`; }
+function cartText() { return `السلام عليكم، ده طلبي:\n${cartLines()}\nالإجمالي: ${fmt(cartTotal())} ج`; }
 
 function drawCheckout(errs = {}) {
   const dr = $('#drawer'), pd = preorderDates();
   const br = S.branches.find(b => b.k === ful.branch) || S.branches[0];
-  dr.innerHTML = `<div class="dh"><button class="ic" data-back aria-label="رجوع">→</button><b>كمّلي الطلب</b></div><div class="db"><form class="form" id="cof" novalidate>
-    <h4>إنتي مين</h4>
+  dr.innerHTML = `<div class="dh"><button class="ic" data-back aria-label="رجوع">→</button><b>كمّل الطلب</b></div><div class="db"><form class="form" id="cof" novalidate>
+    <h4>بياناتك</h4>
     <label class="fld"><span>الاسم</span><input name="name" value="${esc(form.name)}" autocomplete="name">${errs.name ? `<div class="err">${errs.name}</div>` : ''}</label>
     <label class="fld"><span>رقم الموبايل</span><input name="phone" value="${esc(form.phone)}" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">${errs.phone ? `<div class="err">${errs.phone}</div>` : ''}</label>
     <h4>توصيل ولا استلام</h4>
@@ -287,7 +287,7 @@ function drawCheckout(errs = {}) {
     <h4>الدفع</h4>
     <div class="radios">${[['cod', 'الدفع عند الاستلام', 'كاش للمندوب أو في الفرع'], ['instapay', 'إنستاباي', 'هنبعتلك البيانات على واتساب'], ['vf', 'فودافون كاش', 'هنبعتلك الرقم على واتساب']].map(p => `<label><input type="radio" name="pay" value="${p[0]}" ${form.pay === p[0] ? 'checked' : ''}><span><b>${p[1]}</b><small>${p[2]}</small></span></label>`).join('')}</div>
     <label class="fld"><span>ملاحظة (اختياري)</span><textarea name="note">${esc(form.note)}</textarea></label>
-    </form></div><div class="df"><button class="cta" data-send>ابعتي الطلب على واتساب • ${fmt(cartTotal())} ج</button></div>`;
+    </form></div><div class="df"><button class="cta" data-send>ابعت الطلب على واتساب • ${fmt(cartTotal())} ج</button></div>`;
   const f = $('#cof');
   f.addEventListener('input', () => { const fd = new FormData(f); for (const [k, v] of fd) if (k in form) form[k] = v; save('mform', form); });
   f.addEventListener('change', e => { if (e.target.name === 'mode') { ful.mode = e.target.value; renderFul(); drawCheckout(); } if (e.target.name === 'branch') { ful.branch = e.target.value; renderFul(); } });
@@ -301,14 +301,18 @@ function send() {
   const f = $('#cof'), fd = new FormData(f);
   for (const [k, v] of fd) if (k in form) form[k] = v;
   const errs = {};
-  if (!form.name.trim()) errs.name = 'اكتبي الاسم';
-  if (!/^01[0125]\d{8}$/.test(form.phone.replace(/\s/g, ''))) errs.phone = 'اكتبي رقم موبايل من 11 رقم يبدأ بـ 01';
-  if (ful.mode === 'delivery') { if (!form.area.trim()) errs.area = 'اكتبي المنطقة'; if (!form.addr.trim()) errs.addr = 'اكتبي العنوان'; }
+  if (!form.name.trim()) errs.name = 'اكتب الاسم';
+  if (!/^01[0125]\d{8}$/.test(form.phone.replace(/\s/g, ''))) errs.phone = 'اكتب رقم موبايل من 11 رقم يبدأ بـ 01';
+  if (ful.mode === 'delivery') { if (!form.area.trim()) errs.area = 'اكتب المنطقة'; if (!form.addr.trim()) errs.addr = 'اكتب العنوان'; }
   if (Object.keys(errs).length) { save('mform', form); return drawCheckout(errs); }
   const pd = preorderDates();
   if (pd && !pd.out.some(o => o.v === form.date)) form.date = pd.out[0].v;
   save('mform', form);
-  const no = 'M-' + String(Date.now()).slice(-5);
+  // Same unchanged cart keeps its order number; a changed cart gets a new one.
+  const sig = JSON.stringify(cart.map(l => [l.key, l.qty]));
+  const prev = load('morder', null);
+  const no = prev && prev.sig === sig ? prev.no : 'M-' + String(Date.now()).slice(-5);
+  save('morder', {sig, no});
   const br = S.branches.find(b => b.k === ful.branch) || S.branches[0];
   const pay = {cod: 'الدفع عند الاستلام', instapay: 'إنستاباي', vf: 'فودافون كاش'}[form.pay];
   const dateTxt = pd ? (pd.out.find(o => o.v === form.date) || pd.out[0]).t : '';
@@ -325,21 +329,25 @@ function send() {
   ].filter(Boolean).join('\n');
   const link = WA + '?text=' + encodeURIComponent(msg);
   window.open(link, '_blank', 'noopener');
-  cart = []; saveCart(); D.items.forEach(i => refreshCards(i.id));
+  // Keep the cart until the customer confirms the order was sent in WhatsApp.
   drawDone(no, msg, link);
 }
 function drawDone(no, msg, link) {
   const dr = $('#drawer');
   dr.innerHTML = `<div class="dh"><button class="ic" data-close aria-label="قفل">✕</button><b>تم</b></div><div class="db"><div class="done">
     <img src="${LOGO}" alt=""><h3>طلبك جاهز يا ${esc(form.name.split(' ')[0])}!</h3><div class="no">${no}</div>
-    <p>فتحنالك واتساب بالطلب، دوسي إرسال هناك عشان يوصلنا.</p>
+    <p>فتحنالك واتساب بالطلب، دوس إرسال هناك عشان يوصلنا.</p>
     <div class="acts"><a class="b-wa" href="${link}" target="_blank" rel="noopener">${IC.wa} اطلب على واتساب</a><a class="b-call" href="tel:${S.call}">${IC.phone} اتصل الآن</a><button class="b-call" data-copy>انسخ الطلب</button></div>
-    <p style="color:var(--mute);font-size:13px;margin-top:14px">لو الواتساب مافتحش، دوسي على الزرار تاني أو اتصلي بينا.</p>
+    <div class="acts"><button class="cta" data-sent>الطلب اتبعت</button><button class="b-call" data-back>ارجع للسلة</button></div>
+    <p style="color:var(--mute);font-size:13px;margin-top:10px">السلة محفوظة لحد ما تدوس «الطلب اتبعت».</p>
+    <p style="color:var(--mute);font-size:13px;margin-top:14px">لو الواتساب مافتحش، دوس على الزرار تاني أو اتصل بينا.</p>
     <pre>${esc(msg)}</pre></div></div>`;
   dr.onclick = e => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.close != null) return closeAll();
-    if (t.dataset.copy != null) { (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(() => toast('اتنسخ'), () => toast('انسخيه من تحت')); }
+    if (t.dataset.back != null) return drawCart();
+    if (t.dataset.sent != null) { cart = []; saveCart(); save('morder', null); D.items.forEach(i => refreshCards(i.id)); closeAll(); return; }
+    if (t.dataset.copy != null) { (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(() => toast('اتنسخ'), () => toast('انسخه من تحت')); }
   };
 }
 
