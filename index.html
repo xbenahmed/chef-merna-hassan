@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شيف ميرنا حسن | الأكل بطعم بيتي</title>
+<meta name="description" content="متبلات فراخ ولحمة، جزارة بلدي، محاشي وكولد كتس من مطبخ الشيف ميرنا حسن في أسيوط. اطلب على واتساب أو اتصل.">
+<meta name="theme-color" content="#D91B17">
+<link rel="icon" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('mt');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="ann"><span>الأكل بطعم بيتي • فرعنا الجديد في أسيوط الجديدة - مول زهرة البستان</span></div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="شيف ميرنا حسن"><img src="logo/logo-96.png" alt="" width="40" height="40"><b>شيف ميرنا حسن</b></a>
+    <nav class="dnav" aria-label="روابط"><a href="#menu">المنيو</a><a href="#branches">الفروع</a><a href="#contact">تواصل</a></nav>
+    <div class="hdr-act">
+      <button class="ic" id="searchBtn" aria-label="بحث">⌕</button>
+      <button class="ic" id="themeBtn" aria-label="الوضع الليلي">☾</button>
+      <a class="call-d" href="tel:+201065415958"><span>☎</span> اتصل الآن <small>01065415958</small></a>
+      <button class="ic cart-ic" id="cartBtn" aria-label="السلة">🛒<small id="cartCount" hidden>0</small></button>
+    </div>
+  </div>
+  <div class="search" id="searchBar" hidden><div class="wrap"><input id="q" type="search" placeholder="دوّري على صنف… بانيه، كفتة، محشي" autocomplete="off"></div></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <div class="who"><img src="logo/logo-256.png" alt="لوجو شيف ميرنا حسن" width="76" height="76"><div><b>شيف ميرنا حسن</b><span>أول شيف بنت في أسيوط</span></div></div>
+        <h1>الأكل بطعم بيتي</h1>
+        <p>متبلات وجزارة بلدي ومحاشي من مطبخ الشيف ميرنا، فريش وجاهز على التسوية.</p>
+        <div class="btns"><a class="pill w" href="#menu">اطلب دلوقتي</a><a class="pill o" href="tel:+201065415958">☎ اتصل الآن</a></div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="img/stuffed-pigeon.webp" alt="" width="640" height="640">
+        <img src="img/mahshi-mix.webp" alt="" width="640" height="640">
+        <img src="img/roast-beef.webp" alt="" width="640" height="640">
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="switch" role="tablist" aria-label="طريقة الاستلام">
+      <button role="tab" data-f="delivery" class="on">توصيل</button>
+      <button role="tab" data-f="pickup">استلام من الفرع</button>
+    </div>
+    <div class="branch-pick" id="branchPick" hidden></div>
+  </div>
+
+  <section class="wrap" aria-label="الأقسام"><div class="cats" id="catTiles"></div></section>
+
+  <section class="wrap">
+    <div class="sec"><h2>عمايل إيدينا</h2><span>محاشي وبشاميل وحمام، بالبيت وبالحجز</span></div>
+    <div class="row" id="handmade"></div>
+  </section>
+
+  <section id="menu" class="wrap menu">
+    <aside class="side" id="side" aria-label="أقسام المنيو"></aside>
+    <div class="menu-main">
+      <div class="chips" id="chips"></div>
+      <div id="sections"></div>
+      <div id="noRes" class="empty" hidden></div>
+    </div>
+  </section>
+
+  <section id="branches" class="wrap">
+    <div class="sec"><h2>فروعنا</h2><span>أسيوط</span></div>
+    <div class="branches" id="branchCards"></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div class="foot-brand"><img src="logo/logo-96.png" alt="" width="56" height="56"><div><b>شيف ميرنا حسن</b><span>الأكل بطعم بيتي</span></div></div>
+    <div class="foot-btns"><a class="b-wa" href="https://wa.me/201065415958">✆ اطلب على واتساب</a><a class="b-call" href="tel:+201065415958">☎ اتصل الآن</a></div>
+    <p class="second">خط تاني: <a href="tel:+201060760686">01060760686</a></p>
+    <div class="soc" id="soc"></div>
+    <p class="demo">نسخة تجريبية للعرض. الأسعار من منيو الشيف ميرنا وممكن تتغير، وأسعار الفراخ بتتغير مع البورصة.</p>
+  </div>
+</footer>
+
+<div class="cartpill" id="cartPill" hidden><span id="pillTxt"></span><b id="pillTot"></b></div>
+<div class="bar" id="bar"><a class="wa" id="barWa" href="https://wa.me/201065415958">✆ اطلب على واتساب</a><a class="call" href="tel:+201065415958">☎ اتصل الآن</a></div>
+<a class="fab-wa" href="https://wa.me/201065415958" aria-label="واتساب">✆</a>
+
+<div class="dim" id="dim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="السلة" hidden></aside>
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
