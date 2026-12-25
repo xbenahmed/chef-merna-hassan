@@ -221,7 +221,7 @@ footer{margin-top:34px;background:var(--card);border-top:1px solid var(--line);p
 .done .acts a,.done .acts button{height:50px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:800}
 .done pre{white-space:pre-wrap;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font:13px/1.7 Tajawal,sans-serif;max-width:420px;margin:14px auto 0}
 
-.toast{position:fixed;z-index:60;bottom:calc(var(--barh) + 70px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap}
+.toast{position:fixed;z-index:60;bottom:calc(var(--barh) + 76px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap}
 
 /* tablet */
 @media(min-width:700px){
