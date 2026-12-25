@@ -12,7 +12,6 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
-.ann{background:var(--acc);color:var(--on);font-size:13px;text-align:center;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
